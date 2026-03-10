@@ -7,31 +7,55 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { GraduationCap, School, UserCircle, ArrowLeft } from "lucide-react";
+import { GraduationCap, School, UserCircle, ArrowLeft, AlertCircle } from "lucide-react";
 import Link from "next/link";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type Role = "Student" | "Teacher" | "Visitor";
 
 export default function LoginPage() {
   const [role, setRole] = useState<Role | null>(null);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [visitorCode, setVisitorCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleVisitorLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    // Simulate login
-    setTimeout(() => {
-      // Set role in session-like storage
+    if (visitorCode === "08162810155") {
+      setLoading(true);
       if (typeof window !== 'undefined') {
-        localStorage.setItem('userRole', role || 'Visitor');
-        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userRole', 'Visitor');
+        localStorage.setItem('userName', 'Guest Visitor');
       }
       router.push("/dashboard");
-    }, 1000);
+    } else {
+      setError("Get approval from admin first you are not allow to sign in or sign up this app is down for sale okay");
+    }
   };
+
+  const handleRestrictedAccess = () => {
+    setError("Get approval from admin first you are not allow to sign in or sign up this app is down for sale okay");
+  };
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 bg-background">
+        <div className="max-w-md w-full animate-slide-up space-y-6">
+          <Alert variant="destructive" className="border-2 border-destructive bg-destructive/5 py-8 text-center flex flex-col items-center">
+            <AlertCircle className="h-12 w-12 mb-4" />
+            <AlertTitle className="text-2xl font-headline font-bold mb-2 text-destructive">Access Denied</AlertTitle>
+            <AlertDescription className="text-lg leading-relaxed text-destructive">
+              {error}
+            </AlertDescription>
+          </Alert>
+          <Button variant="outline" className="w-full h-12 rounded-xl" onClick={() => { setError(null); setRole(null); }}>
+            <ArrowLeft className="h-4 w-4 mr-2" /> Back to Login Options
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if (!role) {
     return (
@@ -42,25 +66,25 @@ export default function LoginPage() {
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Home</span>
             </Link>
-            <h1 className="text-4xl font-headline font-bold text-primary mb-2">Welcome Back</h1>
-            <p className="text-muted-foreground">Please select your role to log in</p>
+            <h1 className="text-4xl font-headline font-bold text-primary mb-2">Login</h1>
+            <p className="text-muted-foreground">Please select your role</p>
           </div>
 
           <div className="grid gap-4">
             <Button 
               variant="outline" 
-              className="h-20 text-lg gap-4 rounded-xl border-2 hover:border-primary hover:bg-primary/5 group"
-              onClick={() => setRole("Student")}
+              className="h-20 text-lg gap-4 rounded-xl border-2 hover:border-destructive hover:bg-destructive/5 group"
+              onClick={handleRestrictedAccess}
             >
-              <GraduationCap className="h-8 w-8 text-primary group-hover:scale-110 transition-transform" />
+              <GraduationCap className="h-8 w-8 text-primary group-hover:text-destructive transition-colors" />
               <span>Login as Student</span>
             </Button>
             <Button 
               variant="outline" 
-              className="h-20 text-lg gap-4 rounded-xl border-2 hover:border-primary hover:bg-primary/5 group"
-              onClick={() => setRole("Teacher")}
+              className="h-20 text-lg gap-4 rounded-xl border-2 hover:border-destructive hover:bg-destructive/5 group"
+              onClick={handleRestrictedAccess}
             >
-              <School className="h-8 w-8 text-primary group-hover:scale-110 transition-transform" />
+              <School className="h-8 w-8 text-primary group-hover:text-destructive transition-colors" />
               <span>Login as Teacher</span>
             </Button>
             <Button 
@@ -93,32 +117,21 @@ export default function LoginPage() {
           >
             <ArrowLeft className="h-4 w-4 mr-2" /> Role
           </Button>
-          <CardTitle className="text-3xl font-headline text-primary">Login as {role}</CardTitle>
-          <CardDescription>Enter your credentials to access your dashboard</CardDescription>
+          <CardTitle className="text-3xl font-headline text-primary">Visitor Access</CardTitle>
+          <CardDescription>Enter the global verification code to proceed</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleVisitorLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
+              <Label htmlFor="visitorCode">Access Code</Label>
               <Input 
-                id="email" 
-                type="email" 
-                placeholder="you@example.com" 
-                required 
-                className="h-12 rounded-lg"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input 
-                id="password" 
+                id="visitorCode" 
                 type="password" 
+                placeholder="Enter verification code" 
                 required 
-                className="h-12 rounded-lg"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                className="h-12 rounded-lg text-center text-xl tracking-widest"
+                value={visitorCode}
+                onChange={(e) => setVisitorCode(e.target.value)}
               />
             </div>
             <Button 
@@ -126,7 +139,7 @@ export default function LoginPage() {
               className="w-full h-12 text-lg bg-primary hover:bg-primary/90 rounded-xl"
               disabled={loading}
             >
-              {loading ? "Authenticating..." : "Login"}
+              {loading ? "Verifying..." : "Enter App"}
             </Button>
           </form>
         </CardContent>
