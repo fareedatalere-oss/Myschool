@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -73,14 +72,20 @@ export default function DashboardPage() {
           </div>
 
           <Card className="overflow-hidden border-2 border-primary/5">
-            <div className="relative h-48">
-              <Image 
-                src={newsImg?.imageUrl || ""} 
-                alt="Global news" 
-                fill 
-                className="object-cover"
-                data-ai-hint="global connection"
-              />
+            <div className="relative h-48 bg-muted">
+              {newsImg?.imageUrl ? (
+                <Image 
+                  src={newsImg.imageUrl} 
+                  alt="Global news" 
+                  fill 
+                  className="object-cover"
+                  data-ai-hint="global connection"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <Globe2 className="h-12 w-12 text-primary opacity-20" />
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
                 <h3 className="text-white text-2xl font-headline font-bold">New Educational Trends in 2024</h3>
               </div>

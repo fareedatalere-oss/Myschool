@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -42,14 +41,20 @@ export default function LibraryPage() {
       {/* Featured Book */}
       <Card className="overflow-hidden border-2 border-primary/5 bg-gradient-to-r from-primary to-primary/80 text-white shadow-xl">
         <div className="flex flex-col md:flex-row">
-          <div className="md:w-1/3 relative h-64 md:h-auto">
-            <Image 
-              src={libHero?.imageUrl || ""} 
-              alt="Library Books" 
-              fill 
-              className="object-cover"
-              data-ai-hint="modern library"
-            />
+          <div className="md:w-1/3 relative h-64 md:h-auto bg-muted">
+            {libHero?.imageUrl ? (
+              <Image 
+                src={libHero.imageUrl} 
+                alt="Library Books" 
+                fill 
+                className="object-cover"
+                data-ai-hint="modern library"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <LibraryBig className="h-20 w-20 text-white opacity-20" />
+              </div>
+            )}
           </div>
           <div className="md:w-2/3 p-8 space-y-4">
             <Badge className="bg-secondary text-primary hover:bg-secondary">Curated Pick</Badge>

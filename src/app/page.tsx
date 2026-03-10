@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -14,7 +13,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen overflow-hidden">
       <header className="px-6 py-4 flex items-center justify-between border-b bg-white/50 backdrop-blur-md sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <GraduationCap className="h-8 w-8 text-primary" />
+          < GraduationCap className="h-8 w-8 text-primary" />
           <span className="text-2xl font-headline font-bold tracking-tight text-primary">Myschool</span>
         </div>
         <div className="flex gap-4">
@@ -49,14 +48,20 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl animate-fade-in">
-            <Image 
-              src={heroImg?.imageUrl || ""} 
-              alt="Students globally" 
-              fill 
-              className="object-cover"
-              data-ai-hint="students learning"
-            />
+          <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl animate-fade-in bg-muted">
+            {heroImg?.imageUrl ? (
+              <Image 
+                src={heroImg.imageUrl} 
+                alt="Students globally" 
+                fill 
+                className="object-cover"
+                data-ai-hint="students learning"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <GraduationCap className="h-24 w-24 text-primary opacity-20" />
+              </div>
+            )}
           </div>
         </section>
 
