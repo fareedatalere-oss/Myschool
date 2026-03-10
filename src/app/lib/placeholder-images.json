@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-education",
+      "description": "Diverse group of students studying together globally",
+      "imageUrl": "https://picsum.photos/seed/edu1/1200/800",
+      "imageHint": "students learning"
+    },
+    {
+      "id": "library-books",
+      "description": "Modern digital library with books and screens",
+      "imageUrl": "https://picsum.photos/seed/lib1/800/600",
+      "imageHint": "modern library"
+    },
+    {
+      "id": "global-connect",
+      "description": "World map with digital connections",
+      "imageUrl": "https://picsum.photos/seed/glob1/800/600",
+      "imageHint": "global connection"
+    }
+  ]
+}
